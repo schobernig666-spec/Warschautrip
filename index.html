@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Warschau 🇵🇱">
+<title>Warschau Trip · 16–19 Juli 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #181b23;
+    --bg3: #1e2230;
+    --card: #1a1d28;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0efe8;
+    --muted: #8a8b96;
+    --accent: #e8c96a;
+    --accent2: #f0a06a;
+    --green: #6ab89a;
+    --red: #e07070;
+    --purple: #9b8fe8;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 20px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(160deg, #1a1f35 0%, #0f1117 60%);
+    padding: calc(var(--safe-top) + 28px) 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(232,201,106,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-flag { font-size: 36px; margin-bottom: 10px; display: block; }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0.03em; }
+  .hero-pills { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .pill span { color: var(--accent); }
+
+  /* NAV TABS */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav {
+    display: flex;
+    gap: 0;
+    min-width: max-content;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 16px 12px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* CONTENT */
+  .content { padding: 0 16px calc(var(--safe-bottom) + 20px); }
+  .section { display: none; padding-top: 20px; }
+  .section.active { display: block; }
+
+  /* DRIVE BANNER */
+  .drive-banner {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .drive-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .drive-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .drive-text strong { color: var(--text); font-weight: 600; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .t-entry { display: flex; gap: 12px; position: relative; }
+  .t-entry:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 47px;
+    top: 40px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .t-time { width: 34px; flex-shrink: 0; text-align: right; padding-top: 13px; }
+  .t-time span { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+  .t-dot-wrap { width: 26px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 10px; }
+  .t-dot {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .d-drive { background: #2a2c38; }
+  .d-sleep { background: #1e2e24; }
+  .d-eat   { background: #2e2018; }
+  .d-walk  { background: #18202e; }
+  .d-drink { background: #22192e; }
+  .d-club  { background: #2e1a22; }
+  .d-hotel { background: #1a2a22; }
+
+  .t-card-wrap { flex: 1; padding-bottom: 12px; }
+  .t-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    transition: border-color .15s;
+  }
+  .t-card.fix { border-left: 3px solid var(--accent); }
+  .t-card.res { border-left: 3px solid var(--accent2); }
+
+  .t-card:active { border-color: var(--border2); }
+  .t-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .t-sub { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* BADGES */
+  .badge {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+  .b-gold  { background: rgba(232,201,106,0.15); color: var(--accent); }
+  .b-orange{ background: rgba(240,160,106,0.15); color: var(--accent2); }
+  .b-green { background: rgba(106,184,154,0.15); color: var(--green); }
+
+  /* LINK BUTTONS */
+  .lnk-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .lnk-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 10px;
+    text-decoration: none;
+    transition: all .15s;
+  }
+  .lnk-btn:active { background: rgba(255,255,255,0.1); color: var(--text); }
+  .lnk-btn .ico { font-size: 12px; }
+
+  /* CURRENCY CONVERTER */
+  .conv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .conv-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .conv-rate {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .conv-rate .live { color: var(--green); font-weight: 600; }
+
+  .conv-row { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .conv-input-wrap { flex: 1; position: relative; }
+  .conv-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .conv-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s;
+  }
+  .conv-input:focus { border-color: var(--accent); }
+  .conv-cur {
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .conv-arrow {
+    font-size: 22px;
+    color: var(--accent);
+    cursor: pointer;
+    background: rgba(232,201,106,0.1);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    align-self: flex-end;
+    margin-bottom: 2px;
+    transition: background .15s;
+  }
+  .conv-arrow:active { background: rgba(232,201,106,0.2); }
+
+  .quick-amounts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .qa-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .15s;
+  }
+  .qa-btn:active { background: rgba(232,201,106,0.1); color: var(--accent); border-color: var(--accent); }
+
+  .price-guide {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .pg-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .pg-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .pg-row:last-child { border-bottom: none; }
+  .pg-label { color: var(--muted); }
+  .pg-val { color: var(--text); font-weight: 500; }
+
+  /* SECTION DIVIDER */
+  .sec-head {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 20px 0 10px;
+  }
+
+  /* INFO CARDS */
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+  .info-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label { color: var(--muted); }
+  .info-row .val { color: var(--text); font-weight: 500; text-align: right; max-width: 60%; }
+  .info-row .val a { color: var(--accent); text-decoration: none; }
+
+  /* INSTALL BANNER */
+  .install-banner {
+    background: linear-gradient(135deg, rgba(232,201,106,0.12), rgba(240,160,106,0.08));
+    border: 1px solid rgba(232,201,106,0.2);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .install-banner .ico { font-size: 20px; flex-shrink: 0; }
+  .install-banner strong { color: var(--accent); display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section.active .t-entry,
+  .section.active .drive-banner,
+  .section.active .conv-card,
+  .section.active .info-card {
+    animation: fadeUp .3s ease both;
+  }
+  .section.active .t-entry:nth-child(1) { animation-delay: .03s; }
+  .section.active .t-entry:nth-child(2) { animation-delay: .06s; }
+  .section.active .t-entry:nth-child(3) { animation-delay: .09s; }
+  .section.active .t-entry:nth-child(4) { animation-delay: .12s; }
+  .section.active .t-entry:nth-child(5) { animation-delay: .15s; }
+  .section.active .t-entry:nth-child(6) { animation-delay: .18s; }
+  .section.active .t-entry:nth-child(7) { animation-delay: .21s; }
+  .section.active .t-entry:nth-child(8) { animation-delay: .24s; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-flag">🇵🇱</span>
+  <h1 class="hero-title">Warschau<br><em>Trip 2026</em></h1>
+  <p class="hero-sub">16. – 19. Juli · Großkirchheim → Warschau</p>
+  <div class="hero-pills">
+    <div class="pill">🚗 <span>Auto</span></div>
+    <div class="pill">🏨 <span>Novotel Centrum</span></div>
+    <div class="pill">🎉 <span>Level 27 · fix</span></div>
+    <div class="pill">⭐ <span>Nuta · Michelin</span></div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="nav-btn active" onclick="showTab('d16')">Do 16.7</button>
+    <button class="nav-btn" onclick="showTab('d17')">Fr 17.7</button>
+    <button class="nav-btn" onclick="showTab('d18')">Sa 18.7</button>
+    <button class="nav-btn" onclick="showTab('d19')">So 19.7</button>
+    <button class="nav-btn" onclick="showTab('currency')">💱 Währung</button>
+    <button class="nav-btn" onclick="showTab('info')">ℹ️ Infos</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TAG 16 -->
+  <div class="section active" id="d16">
+    <div class="drive-banner">
+      <span class="drive-icon">🚗</span>
+      <div class="drive-text">
+        <strong>Abfahrt 06:00 Uhr</strong><br>
+        Großkirchheim → Osada Golców, Limanowa<br>
+        ~9,5 Std. · Ankunft ca. <strong>15:30 Uhr</strong>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="t-entry">
+        <div class="t-time"><span>06:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-drive">🚗</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Abfahrt Großkirchheim</div>
+          <div class="t-sub">A10 → Salzburg → A8 → München → A9 → Passau → PL → Kraków → Limanowa · Mittagspause nach ~5 Std. einplanen</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/dir/Großkirchheim,+Austria/Stara+Wieś+380,+34-600+Limanowa,+Poland" target="_blank"><span class="ico">📍</span>Google Maps Route</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>11:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">☕</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Mittagspause unterwegs</div>
+          <div class="t-sub">Ca. nach 5 Std. Fahrt — Rasthaus oder kurzer Stopp in Kraków · ~30 Min.</div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>15:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-sleep">🏡</div></div>
+        <div class="t-card-wrap"><div class="t-card fix">
+          <div class="t-title">Osada Golców <span class="badge b-gold">⭐ 5.0</span></div>
+          <div class="t-sub">Stara Wieś 380, 34-600 Limanowa · Berg-Chalet auf 752 m · Holzbali, Kamin, Beskid-Panorama<br>📞 +48 669 107 329</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://osadagolcow.pl" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Osada+Golcow+Stara+Wies+Limanowa" target="_blank"><span class="ico">📍</span>Google Maps</a>
+            <a class="lnk-btn" href="mailto:info@osadagolcow.pl"><span class="ico">✉️</span>E-Mail</a>
+            <a class="lnk-btn" href="tel:+48669107329"><span class="ico">📞</span>Anrufen</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>17:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">🍽️</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Abendessen & Bali</div>
+          <div class="t-sub">In der Küche kochen · danach Holzbali, Hängematte, Sternenhimmel · Wecker auf 07:00!</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAG 17 -->
+  <div class="section" id="d17">
+    <div class="drive-banner">
+      <span class="drive-icon">🚗</span>
+      <div class="drive-text">
+        <strong>Abfahrt 07:30 Uhr</strong><br>
+        Limanowa → Warschau Novotel<br>
+        ~4,5 Std. · Ankunft <strong>12:00 Uhr ✓</strong>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="t-entry">
+        <div class="t-time"><span>07:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-drive">🚗</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Abfahrt → Warschau</div>
+          <div class="t-sub">Limanowa → Kraków (A4) → Warschau (A2) · 4,5 Std.</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/dir/Stara+Wieś+380,+34-600+Limanowa/Novotel+Warsaw+Center,+Marszałkowska,+Warszawa" target="_blank"><span class="ico">📍</span>Google Maps Route</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>12:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-hotel">🏨</div></div>
+        <div class="t-card-wrap"><div class="t-card fix">
+          <div class="t-title">Novotel Warszawa Centrum <span class="badge b-gold">fix gebucht</span></div>
+          <div class="t-sub">Marszałkowska 94/98 · ⭐ 4.5 · Gepäck ab, frisch machen → los!</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Novotel+Warszawa+Centrum" target="_blank"><span class="ico">📍</span>Google Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>13:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">🍽️</div></div>
+        <div class="t-card-wrap"><div class="t-card res">
+          <div class="t-title">Nolita <span class="badge b-orange">⚠ Reservierung!</span> <span class="badge b-green">⭐ 4.6</span></div>
+          <div class="t-sub">Wilcza 46 · Michelin-gelistet · Internationale Küche · Fr: 12–16 & 18–23 Uhr · Tel: +48 22 292 04 24</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://www.nolita.pl" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Nolita+Restaurant+Wilcza+Warsaw" target="_blank"><span class="ico">📍</span>Maps</a>
+            <a class="lnk-btn" href="tel:+48222920424"><span class="ico">📞</span>+48 22 292 04 24</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>15:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-walk">🚶</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Königsweg — Krakowskie Przedmieście</div>
+          <div class="t-sub">Prachtstraße mit Palästen & Kirchen von außen · Richtung Altstadt schlendern</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Krakowskie+Przedmiescie+Warsaw" target="_blank"><span class="ico">📍</span>Google Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>17:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-walk">🏰</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Altstadt & Schlossplatz</div>
+          <div class="t-sub">Stare Miasto · Königsschloss, Bürgerhäuser & Barbakan von außen · viele Cafés für Pausen zwischendrin</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/plac+Zamkowy+Warsaw+Old+Town" target="_blank"><span class="ico">📍</span>Google Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>18:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-drink">🍸</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Sundowner — PURO Hotel Rooftop <span class="badge b-green">⭐ 4.7</span></div>
+          <div class="t-sub">Widok 9 · 7. Stock, direkt bei der Altstadt · Signature Cocktails zum Sonnenuntergang</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://purohotel.pl/en/warsaw-centrum/bar/" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/PURO+Hotel+Warszawa+Centrum" target="_blank"><span class="ico">📍</span>Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>20:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">🍽️</div></div>
+        <div class="t-card-wrap"><div class="t-card res">
+          <div class="t-title">Concept 13 <span class="badge b-orange">⚠ Reservierung</span> <span class="badge b-green">⭐ 4.4</span></div>
+          <div class="t-sub">DH Vitkac, Bracka 9, 5. Stock · Internationale Küche, Sommerterasse · Fr: 12–22 Uhr<br>📞 +48 22 310 73 73</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://hotel.com.pl/pl/restauracja-concept-13" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Concept+13+Restaurant+Bracka+Warsaw" target="_blank"><span class="ico">📍</span>Maps</a>
+            <a class="lnk-btn" href="tel:+48223107373"><span class="ico">📞</span>+48 22 310 73 73</a>
+            <a class="lnk-btn" href="mailto:concept13.bracka@hotel.com.pl"><span class="ico">✉️</span>E-Mail</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>22:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-club">🎶</div></div>
+        <div class="t-card-wrap"><div class="t-card fix">
+          <div class="t-title">Level 27 Rooftop Bar <span class="badge b-gold">fix!</span> <span class="badge b-green">⭐ 4.0</span></div>
+          <div class="t-sub">Al. Jerozolimskie 123A · 27. Stock Atlas Tower · Öffnet Fr 23:00–05:00 · Top-100-Club · Gästeliste vorab checken!</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://level27.pl/en/" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Level+27+Warsaw+Atlas+Tower" target="_blank"><span class="ico">📍</span>Maps</a>
+            <a class="lnk-btn" href="tel:+48733661094"><span class="ico">📞</span>+48 733 661 094</a>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAG 18 -->
+  <div class="section" id="d18">
+    <div class="timeline">
+
+      <div class="t-entry">
+        <div class="t-time"><span>09:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">☕</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Frühstück — STOR Café <span class="badge b-green">⭐ 4.6</span></div>
+          <div class="t-sub">Tamka 33 · Specialty Coffee, Avocado Toast · Sa: ab 09:30 Uhr</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/STOR+Cafe+Tamka+Warsaw" target="_blank"><span class="ico">📍</span>Google Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>11:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-walk">🌿</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Łazienki-Park <span class="badge b-green">⭐ 4.8</span></div>
+          <div class="t-sub">Agrykola 1 · Palast auf dem Wasser, Pfauen · Eintritt frei · ~1,5 Std.</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://lazienki-krolewskie.pl/en" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Łazienki+Park+Warsaw" target="_blank"><span class="ico">📍</span>Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>13:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">🏪</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Hala Koszyki <span class="badge b-green">⭐ 4.6</span></div>
+          <div class="t-sub">Koszykowa 63 · Stylische Markthalle · Craft Beer, Cocktailbar, viele Küchen · Sa: 08–01 Uhr</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://halakoszyki.com" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Hala+Koszyki+Warsaw" target="_blank"><span class="ico">📍</span>Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>15:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-walk">🏛️</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Kulturpalast & Nowy Świat</div>
+          <div class="t-sub">Sowjetisch-gotisches Wahrzeichen von außen · Bummel entlang Nowy Świat mit Cafés & Bars</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Palace+Culture+Science+Warsaw" target="_blank"><span class="ico">📍</span>Kulturpalast</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Nowy+Swiat+Warsaw" target="_blank"><span class="ico">📍</span>Nowy Świat</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>18:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-drink">🌆</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">HighGarden Rooftop Lounge <span class="badge b-green">⭐ 4.2</span></div>
+          <div class="t-sub">Chmielna 69, Varso Tower · 49. Stock · Höchste Rooftop-Bar der EU · Sa: 09–00 Uhr · Eintrittskarte sep.</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://highlinewarsaw.com/en/high-garden/" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/HighGarden+Rooftop+Lounge+Varso+Tower" target="_blank"><span class="ico">📍</span>Maps</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>20:30</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">⭐</div></div>
+        <div class="t-card-wrap"><div class="t-card res">
+          <div class="t-title">Nuta — 1 Michelin Stern <span class="badge b-orange">⚠ Unbedingt reservieren!</span></div>
+          <div class="t-sub">Plac Trzech Krzyży 10/14 · ⭐ 4.8 · Ital./Poln./Asiat. Fusion · Sa: ab 18 Uhr · Frühzeitig buchen!</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://nuta.restaurant" target="_blank"><span class="ico">🌐</span>Website</a>
+            <a class="lnk-btn" href="https://maps.google.com/maps/search/Nuta+Restaurant+Warsaw" target="_blank"><span class="ico">📍</span>Maps</a>
+            <a class="lnk-btn" href="tel:+48570007772"><span class="ico">📞</span>+48 570 007 772</a>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAG 19 -->
+  <div class="section" id="d19">
+    <div class="drive-banner">
+      <span class="drive-icon">🚗</span>
+      <div class="drive-text">
+        <strong>Abfahrt ca. 11:00 Uhr</strong><br>
+        Warschau → Großkirchheim<br>
+        ~9,5 Std. · Ankunft <strong>ca. 20:30–21:00 Uhr</strong>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="t-entry">
+        <div class="t-time"><span>09:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-eat">☕</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Brunch & letzter Kaffee</div>
+          <div class="t-sub">Frühstück im Hotel oder letzter Spaziergang durch die Altstadt · Koffer packen</div>
+        </div></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-time"><span>11:00</span></div>
+        <div class="t-dot-wrap"><div class="t-dot d-drive">🚗</div></div>
+        <div class="t-card-wrap"><div class="t-card">
+          <div class="t-title">Rückfahrt Großkirchheim</div>
+          <div class="t-sub">Warschau → A2 → Kraków → A4 → Wien → A10 → Großkirchheim · ~9,5 Std. inkl. Pausen · Ankunft ~20:30 Uhr</div>
+          <div class="lnk-row">
+            <a class="lnk-btn" href="https://maps.google.com/maps/dir/Novotel+Warsaw+Center,+Marszałkowska,+Warszawa/Großkirchheim,+Austria" target="_blank"><span class="ico">📍</span>Google Maps Route</a>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WÄHRUNG -->
+  <div class="section" id="currency">
+
+    <div class="install-banner">
+      <span class="ico">💡</span>
+      <div><strong>Tipp: Kurs wird automatisch geladen</strong>Kurs wird beim Öffnen aktuell geladen. Kein Internet? Letzter bekannter Kurs wird verwendet.</div>
+    </div>
+
+    <div class="conv-card">
+      <div class="conv-title">EUR ↔ PLN</div>
+      <div class="conv-rate">Aktueller Kurs: <span class="live" id="rate-display">wird geladen…</span></div>
+
+      <div class="conv-row">
+        <div class="conv-input-wrap">
+          <div class="conv-label">Betrag</div>
+          <div style="position:relative">
+            <input class="conv-input" type="number" id="eur-input" value="50" inputmode="decimal" placeholder="0">
+            <span class="conv-cur" id="from-label">EUR</span>
+          </div>
+        </div>
+        <button class="conv-arrow" onclick="swapDir()" title="Tauschen">⇄</button>
+        <div class="conv-input-wrap">
+          <div class="conv-label">Ergebnis</div>
+          <div style="position:relative">
+            <input class="conv-input" type="number" id="pln-input" value="" inputmode="decimal" placeholder="0" readonly style="opacity:.7">
+            <span class="conv-cur" id="to-label">PLN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-amounts">
+        <button class="qa-btn" onclick="setAmount(10)">10</button>
+        <button class="qa-btn" onclick="setAmount(20)">20</button>
+        <button class="qa-btn" onclick="setAmount(50)">50</button>
+        <button class="qa-btn" onclick="setAmount(100)">100</button>
+        <button class="qa-btn" onclick="setAmount(200)">200</button>
+        <button class="qa-btn" onclick="setAmount(500)">500</button>
+      </div>
+    </div>
+
+    <div class="price-guide">
+      <div class="pg-title">💡 Preisführer Warschau</div>
+      <div class="pg-row"><span class="pg-label">Kaffee / Latte</span><span class="pg-val" id="pg1">–</span></div>
+      <div class="pg-row"><span class="pg-label">Bier im Bar</span><span class="pg-val" id="pg2">–</span></div>
+      <div class="pg-row"><span class="pg-label">Cocktail (gehoben)</span><span class="pg-val" id="pg3">–</span></div>
+      <div class="pg-row"><span class="pg-label">Mittagessen (gut)</span><span class="pg-val" id="pg4">–</span></div>
+      <div class="pg-row"><span class="pg-label">Abendessen (gehoben, p.P.)</span><span class="pg-val" id="pg5">–</span></div>
+      <div class="pg-row"><span class="pg-label">Nuta Tasting Menu p.P.</span><span class="pg-val" id="pg6">–</span></div>
+      <div class="pg-row"><span class="pg-label">Taxi / Uber (5 km)</span><span class="pg-val" id="pg7">–</span></div>
+    </div>
+  </div>
+
+  <!-- INFOS -->
+  <div class="section" id="info">
+
+    <div class="install-banner">
+      <span class="ico">📱</span>
+      <div><strong>Als App auf dem iPhone speichern</strong>Teilen → „Zum Home-Bildschirm" → dann wie eine App öffnen — auch offline nutzbar!</div>
+    </div>
+
+    <div class="sec-head">Unterkünfte</div>
+
+    <div class="info-card">
+      <div class="info-title">🏡 Osada Golców — 16./17. Juli</div>
+      <div class="info-row"><span class="label">Adresse</span><span class="val">Stara Wieś 380, 34-600 Limanowa</span></div>
+      <div class="info-row"><span class="label">Telefon</span><span class="val"><a href="tel:+48669107329">+48 669 107 329</a></span></div>
+      <div class="info-row"><span class="label">E-Mail</span><span class="val"><a href="mailto:info@osadagolcow.pl">info@osadagolcow.pl</a></span></div>
+      <div class="info-row"><span class="label">Website</span><span class="val"><a href="https://osadagolcow.pl" target="_blank">osadagolcow.pl</a></span></div>
+      <div class="info-row"><span class="label">Maps</span><span class="val"><a href="https://maps.google.com/maps/search/Osada+Golcow+Limanowa" target="_blank">Google Maps öffnen</a></span></div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-title">🏨 Novotel Warszawa Centrum — 17–19. Juli</div>
+      <div class="info-row"><span class="label">Adresse</span><span class="val">Marszałkowska 94/98, Warschau</span></div>
+      <div class="info-row"><span class="label">Telefon</span><span class="val"><a href="tel:+48225960000">+48 22 596 00 00</a></span></div>
+      <div class="info-row"><span class="label">Maps</span><span class="val"><a href="https://maps.google.com/maps/search/Novotel+Warszawa+Centrum" target="_blank">Google Maps öffnen</a></span></div>
+    </div>
+
+    <div class="sec-head">Reservierungen — to do!</div>
+
+    <div class="info-card">
+      <div class="info-title">⚠️ Noch zu buchen</div>
+      <div class="info-row"><span class="label">Nolita (Fr Mittag)</span><span class="val"><a href="tel:+48222920424">+48 22 292 04 24</a></span></div>
+      <div class="info-row"><span class="label">Concept 13 (Fr Abend)</span><span class="val"><a href="tel:+48223107373">+48 22 310 73 73</a></span></div>
+      <div class="info-row"><span class="label">Nuta ⭐ (Sa Abend)</span><span class="val"><a href="tel:+48570007772">+48 570 007 772</a></span></div>
+      <div class="info-row"><span class="label">Level 27 Gästeliste</span><span class="val"><a href="https://level27.pl/en/" target="_blank">level27.pl</a></span></div>
+    </div>
+
+    <div class="sec-head">Nützliche Links</div>
+
+    <div class="info-card">
+      <div class="info-title">🗺️ Google Maps — alle Stops</div>
+      <div class="info-row"><span class="label">Freitag Route</span><span class="val"><a href="https://maps.google.com/maps/dir/Novotel+Warsaw+Center/Nolita+Wilcza+Warsaw/Krakowskie+Przedmiescie/plac+Zamkowy+Warsaw/PURO+Hotel+Warsaw/Concept+13+Warsaw/Level+27+Warsaw" target="_blank">Route Fr öffnen</a></span></div>
+      <div class="info-row"><span class="label">Samstag Route</span><span class="val"><a href="https://maps.google.com/maps/dir/STOR+Cafe+Warsaw/Łazienki+Park+Warsaw/Hala+Koszyki+Warsaw/Palace+Culture+Science+Warsaw/HighGarden+Rooftop+Warsaw/Nuta+Restaurant+Warsaw" target="_blank">Route Sa öffnen</a></span></div>
+    </div>
+
+    <div class="sec-head">Notfallnummern Polen</div>
+    <div class="info-card">
+      <div class="info-row"><span class="label">Notruf</span><span class="val"><a href="tel:112">112</a></span></div>
+      <div class="info-row"><span class="label">Polizei</span><span class="val"><a href="tel:997">997</a></span></div>
+      <div class="info-row"><span class="label">Krankenwagen</span><span class="val"><a href="tel:999">999</a></span></div>
+      <div class="info-row"><span class="label">AT Botschaft Warschau</span><span class="val"><a href="tel:+48226082700">+48 22 608 27 00</a></span></div>
+    </div>
+
+  </div>
+
+</div><!-- /content -->
+
+<script>
+// --- TAB NAVIGATION ---
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- CURRENCY ---
+let rate = 4.25; // fallback
+let fromEUR = true;
+
+async function fetchRate() {
+  try {
+    const res = await fetch('https://api.frankfurter.app/latest?from=EUR&to=PLN');
+    const data = await res.json();
+    rate = data.rates.PLN;
+    localStorage.setItem('eur_pln_rate', rate);
+    localStorage.setItem('eur_pln_ts', Date.now());
+  } catch(e) {
+    const saved = localStorage.getItem('eur_pln_rate');
+    if (saved) rate = parseFloat(saved);
+  }
+  document.getElementById('rate-display').textContent = `1 EUR = ${rate.toFixed(4)} PLN`;
+  convert();
+  updatePriceGuide();
+}
+
+function convert() {
+  const inp = parseFloat(document.getElementById('eur-input').value) || 0;
+  let result;
+  if (fromEUR) {
+    result = inp * rate;
+  } else {
+    result = inp / rate;
+  }
+  document.getElementById('pln-input').value = result > 0 ? result.toFixed(2) : '';
+}
+
+function setAmount(v) {
+  document.getElementById('eur-input').value = v;
+  convert();
+}
+
+function swapDir() {
+  fromEUR = !fromEUR;
+  document.getElementById('from-label').textContent = fromEUR ? 'EUR' : 'PLN';
+  document.getElementById('to-label').textContent = fromEUR ? 'PLN' : 'EUR';
+  document.getElementById('eur-input').placeholder = fromEUR ? '0' : '0';
+  document.getElementById('eur-input').value = '';
+  document.getElementById('pln-input').value = '';
+}
+
+document.getElementById('eur-input').addEventListener('input', convert);
+
+function fmt(eur) {
+  const pln = (eur * rate).toFixed(0);
+  return `~${eur} € / ~${pln} zł`;
+}
+
+function updatePriceGuide() {
+  document.getElementById('pg1').textContent = fmt(3);
+  document.getElementById('pg2').textContent = fmt(4);
+  document.getElementById('pg3').textContent = fmt(12);
+  document.getElementById('pg4').textContent = fmt(20);
+  document.getElementById('pg5').textContent = fmt(60);
+  document.getElementById('pg6').textContent = fmt(120);
+  document.getElementById('pg7').textContent = fmt(6);
+}
+
+fetchRate();
+</script>
+
+</body>
+</html>
